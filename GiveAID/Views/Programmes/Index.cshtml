@@ -1,0 +1,106 @@
+﻿@model List<Programme>
+@{
+    ViewData["Title"] = "Welfare Programmes";
+    var searchTerm = ViewBag.SearchTerm as string;
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "All";
+    var selectedNgoId = ViewBag.SelectedNgoId as int?;
+    var ngos = ViewBag.NGOs as List<NGO> ?? new List<NGO>();
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <span class="badge bg-warning text-dark mb-2">Volunteer &amp; Participate</span>
+        <h1 class="display-5 mb-2">Welfare Programmes &amp; Events</h1>
+        <p class="lead text-white-50 mb-4">Discover upcoming medical camps, educational drives, and community outreach initiatives.</p>
+
+        <form method="get" asp-action="Index" class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@searchTerm" class="form-control form-control-lg border-0"
+                       placeholder="Search programmes, cities, or topics..." />
+            </div>
+            <div class="col-md-3">
+                <select name="ngoId" class="form-select form-select-lg border-0">
+                    <option value="">All Partner NGOs</option>
+                    @foreach (var ngo in ngos)
+                    {
+                        <option value="@ngo.Id" selected="@(selectedNgoId == ngo.Id)">@ngo.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="status" class="form-select form-select-lg border-0">
+                    <option value="All" selected="@(selectedStatus == "All")">All Statuses</option>
+                    <option value="Upcoming" selected="@(selectedStatus == "Upcoming")">Upcoming</option>
+                    <option value="Ongoing" selected="@(selectedStatus == "Ongoing")">Ongoing</option>
+                    <option value="Completed" selected="@(selectedStatus == "Completed")">Completed</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-ga-donate btn-lg">
+                    <i class="fa-solid fa-filter me-1"></i> Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 bg-light rounded-4 border">
+                <i class="fa-solid fa-calendar-xmark fa-3x text-muted mb-3"></i>
+                <h4>No programmes matched your filter</h4>
+                <p class="text-muted">Try clearing the filters to see all upcoming and past welfare initiatives.</p>
+                <a asp-action="Index" class="btn btn-ga-primary">Reset Filters</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var prog in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="ga-card d-flex flex-column">
+                            <div class="position-relative" style="height: 195px; background: linear-gradient(135deg, #093621, #198754);">
+                                @if (!string.IsNullOrEmpty(prog.ImageUrl))
+                                {
+                                    <img src="@prog.ImageUrl" alt="@prog.Title" class="w-100 h-100 object-fit-cover" />
+                                }
+                                else
+                                {
+                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50">
+                                        <i class="fa-solid fa-hands-holding-circle fa-3x"></i>
+                                    </div>
+                                }
+                                <span class="position-absolute top-0 start-0 m-3 badge @(prog.Status == "Upcoming" ? "bg-warning text-dark" : "bg-secondary")">
+                                    @prog.Status
+                                </span>
+                                <span class="position-absolute bottom-0 end-0 m-3 badge bg-dark bg-opacity-75">
+                                    <i class="fa-regular fa-calendar me-1"></i>@prog.StartDate.ToString("MMM dd, yyyy")
+                                </span>
+                            </div>
+
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="small text-success fw-semibold mb-1">
+                                    <i class="fa-solid fa-building-ngo me-1"></i>@(prog.NGO?.Name ?? "Give-AID Network")
+                                </div>
+                                <h5 class="mb-2">@prog.Title</h5>
+                                <p class="small text-muted flex-grow-1">@prog.ShortDescription</p>
+
+                                <div class="small text-secondary border-top pt-3 mb-3 d-grid gap-1">
+                                    <div><i class="fa-solid fa-location-dot text-danger me-2"></i>@prog.Location</div>
+                                    <div><i class="fa-solid fa-users text-success me-2"></i>@prog.ProgrammeInterests.Count Volunteer(s) Interested</div>
+                                </div>
+
+                                <a asp-action="Details" asp-route-id="@prog.Id" class="btn btn-ga-primary btn-sm w-100">
+                                    View Programme Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

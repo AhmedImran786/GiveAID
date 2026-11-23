@@ -1,0 +1,388 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- 1. HERO SECTION -->
+<section class="ga-hero">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="ga-hero-badge mb-3">
+                    <i class="fa-solid fa-circle-check"></i> Verified Multi-NGO Welfare &amp; Fundraising Platform
+                </div>
+                <h1 class="display-4 fw-bold mb-3 lh-sm">
+                    Small Acts of Kindness, <span class="text-warning">Lasting Change</span> for Every Community.
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Support vetted NGOs across education, healthcare, disability care, and women's empowerment. Donate directly to causes you trust or volunteer in upcoming community programmes.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Donate" asp-action="Index" class="btn btn-ga-donate btn-lg px-4">
+                        <i class="fa-solid fa-heart me-2"></i> Donate Now
+                    </a>
+                    <a asp-controller="Programmes" asp-action="Index" class="btn btn-outline-light btn-lg px-4 rounded-3">
+                        <i class="fa-solid fa-calendar-check me-2"></i> Explore Programmes
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="ga-hero-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge bg-warning text-dark fw-semibold px-3 py-2 rounded-pill">Live Impact Snapshot</span>
+                        <i class="fa-solid fa-earth-asia fs-4 text-warning"></i>
+                    </div>
+                    <h4 class="text-white mb-2">Every Contribution is Tracked</h4>
+                    <p class="small text-white-50 mb-4">
+                        Choose a specific welfare cause, receive an instant transaction receipt, and watch community goals reach 100%.
+                    </p>
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-3 fw-bold text-warning">$@Model.TotalFundsRaised.ToString("N0")</div>
+                                <div class="small text-white-50">Funds Raised</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-3 fw-bold text-white">@Model.TotalNGOs+</div>
+                                <div class="small text-white-50">Verified NGOs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. STATISTICS STRIP -->
+<section class="container" style="margin-top: -2.5rem; position: relative; z-index: 3;">
+    <div class="ga-stats-box">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3 border-end">
+                <div class="fs-2 fw-bold" style="color: var(--ga-primary);">@Model.TotalNGOs</div>
+                <div class="text-muted small fw-medium">Registered Partner NGOs</div>
+            </div>
+            <div class="col-6 col-md-3 border-end">
+                <div class="fs-2 fw-bold" style="color: var(--ga-primary);">@Model.FeaturedCauses.Count</div>
+                <div class="text-muted small fw-medium">Active Welfare Causes</div>
+            </div>
+            <div class="col-6 col-md-3 border-end">
+                <div class="fs-2 fw-bold" style="color: var(--ga-primary);">@Model.TotalProgrammes</div>
+                <div class="text-muted small fw-medium">Community Programmes</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fs-2 fw-bold text-warning">$@Model.TotalFundsRaised.ToString("N2")</div>
+                <div class="text-muted small fw-medium">Total Donations Processed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. ABOUT GIVE-AID SECTION -->
+<section class="ga-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="p-4 p-md-5 rounded-4" style="background: linear-gradient(135deg, #e8f5ee 0%, #fef3c7 100%);">
+                    <div class="bg-white rounded-4 p-4 shadow-sm mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ga-cause-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <div>
+                                <h6 class="mb-1">Direct Cause Allocation</h6>
+                                <p class="small text-muted mb-0">100% of your chosen donation goes directly toward the selected welfare category.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-4 p-4 shadow-sm">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ga-cause-icon"><i class="fa-solid fa-people-carry-box"></i></div>
+                            <div>
+                                <h6 class="mb-1">Hands-On Volunteering</h6>
+                                <p class="small text-muted mb-0">Register interest in upcoming medical camps, school drives, and workshops.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <span class="ga-eyebrow">About Give-AID</span>
+                <h2 class="display-6 mb-3">@(Model.ReadAboutUs?.Subtitle ?? "Uniting Generous Hearts with Verified Grassroots NGOs")</h2>
+                <p class="text-muted mb-4">
+                    @(Model.ReadAboutUs?.Content ?? "Give-AID brings together vetted non-governmental organizations working across education, healthcare, disability support, women welfare, and elderly care.")
+                </p>
+                @if (Model.OurMission != null)
+                {
+                    <div class="border-start border-4 border-success ps-3 mb-4">
+                        <h6 class="mb-1">@Model.OurMission.Title</h6>
+                        <p class="small text-muted mb-0">@Model.OurMission.Content</p>
+                    </div>
+                }
+                <a asp-controller="Home" asp-action="About" class="btn btn-ga-primary">
+                    Learn More About Our Mission <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. FEATURED DONATION CAUSES -->
+<section class="ga-section ga-section-soft">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="ga-eyebrow">Where Your Support Goes</span>
+                <h2 class="mb-0">Featured Donation Causes</h2>
+            </div>
+            <a asp-controller="Donate" asp-action="Index" class="btn btn-ga-outline mt-3 mt-md-0">
+                View All Causes &amp; Donate
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var cause in Model.FeaturedCauses)
+            {
+                var raised = Model.CauseRaisedAmounts.ContainsKey(cause.Id) ? Model.CauseRaisedAmounts[cause.Id] : 0m;
+                var pct = cause.TargetAmount > 0 ? Math.Min(100, (int)Math.Round((raised / cause.TargetAmount) * 100)) : 0;
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="ga-card p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="ga-cause-icon">
+                                <i class="@cause.IconClass"></i>
+                            </div>
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">@pct% Funded</span>
+                        </div>
+                        <h5 class="mb-2">@cause.Title</h5>
+                        <p class="text-muted small flex-grow-1">@cause.Description</p>
+
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Raised: $@raised.ToString("N0")</span>
+                                <span class="text-muted">Goal: $@cause.TargetAmount.ToString("N0")</span>
+                            </div>
+                            <div class="progress ga-progress mb-3">
+                                <div class="progress-bar ga-progress-bar" role="progressbar" style="width: @pct%;" aria-valuenow="@pct" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <a asp-controller="Donate" asp-action="Index" asp-route-causeId="@cause.Id" class="btn btn-ga-primary w-100 btn-sm">
+                                <i class="fa-solid fa-heart me-1"></i> Donate to @cause.Title
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 5. FEATURED NGOs -->
+<section class="ga-section">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="ga-eyebrow">Trusted Organizations</span>
+                <h2 class="mb-0">Featured Partner NGOs</h2>
+            </div>
+            <a asp-controller="NGOs" asp-action="Index" class="btn btn-ga-outline mt-3 mt-md-0">
+                Explore All NGOs
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var ngo in Model.FeaturedNGOs)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="ga-card p-4 d-flex flex-column text-center">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-light border" style="width: 76px; height: 76px; overflow: hidden;">
+                            @if (!string.IsNullOrEmpty(ngo.LogoUrl))
+                            {
+                                <img src="@ngo.LogoUrl" alt="@ngo.Name" class="w-100 h-100 object-fit-cover" />
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-building-ngo fs-2" style="color: var(--ga-primary);"></i>
+                            }
+                        </div>
+                        <h5 class="mb-1">@ngo.Name</h5>
+                        <p class="small text-muted mb-3 flex-grow-1">@ngo.ShortDescription</p>
+                        <div class="small text-secondary mb-3">
+                            <i class="fa-solid fa-location-dot text-success me-1"></i> @(ngo.Address ?? "National Network")
+                        </div>
+                        <a asp-controller="NGOs" asp-action="Details" asp-route-id="@ngo.Id" class="btn btn-ga-outline btn-sm w-100">
+                            View NGO Profile
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 6. UPCOMING PROGRAMMES -->
+<section class="ga-section ga-section-soft">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="ga-eyebrow">Get Involved</span>
+                <h2 class="mb-0">Upcoming Welfare Programmes</h2>
+            </div>
+            <a asp-controller="Programmes" asp-action="Index" class="btn btn-ga-outline mt-3 mt-md-0">
+                All Programmes
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var prog in Model.UpcomingProgrammes)
+            {
+                <div class="col-lg-4">
+                    <div class="ga-card d-flex flex-column">
+                        <div class="position-relative" style="height: 190px; background: linear-gradient(135deg, #093621, #198754);">
+                            @if (!string.IsNullOrEmpty(prog.ImageUrl))
+                            {
+                                <img src="@prog.ImageUrl" alt="@prog.Title" class="w-100 h-100 object-fit-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50">
+                                    <i class="fa-solid fa-hands-holding-circle fa-3x"></i>
+                                </div>
+                            }
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark fw-semibold">
+                                @prog.StartDate.ToString("MMM dd, yyyy")
+                            </span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="small text-success fw-semibold mb-1">
+                                <i class="fa-solid fa-building-ngo me-1"></i> @(prog.NGO?.Name ?? "Give-AID Partner")
+                            </div>
+                            <h5 class="mb-2">@prog.Title</h5>
+                            <p class="small text-muted flex-grow-1">@prog.ShortDescription</p>
+                            <div class="small text-secondary mb-3">
+                                <i class="fa-solid fa-location-dot me-1 text-danger"></i> @prog.Location
+                            </div>
+                            <a asp-controller="Programmes" asp-action="Details" asp-route-id="@prog.Id" class="btn btn-ga-primary btn-sm w-100">
+                                View Details &amp; Participate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 7. OUR PARTNERS -->
+<section class="ga-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="ga-eyebrow">Strategic Alliances</span>
+            <h2>Our Corporate &amp; Institutional Partners</h2>
+            <p class="text-muted mx-auto" style="max-width: 620px;">
+                Organizations amplifying grassroots charity work through technology, logistics, healthcare supplies, and matching grants.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var partner in Model.Partners)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="ga-card p-4 text-center">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-3 bg-light" style="height: 68px; width: 68px;">
+                            @if (!string.IsNullOrEmpty(partner.LogoUrl))
+                            {
+                                <img src="@partner.LogoUrl" alt="@partner.Name" class="img-fluid p-2" />
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-handshake fs-3 text-success"></i>
+                            }
+                        </div>
+                        <span class="badge bg-light text-dark border mb-2">@partner.PartnershipType</span>
+                        <h6 class="mb-1">@partner.Name</h6>
+                        <p class="small text-muted mb-0">@partner.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 8. GALLERY PREVIEW -->
+<section class="ga-section ga-section-soft">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="ga-eyebrow">Moments of Impact</span>
+                <h2 class="mb-0">Field Work &amp; Community Gallery</h2>
+            </div>
+            <a asp-controller="Home" asp-action="Gallery" class="btn btn-ga-outline mt-3 mt-md-0">
+                Open Full Gallery
+            </a>
+        </div>
+
+        @if (Model.GalleryPreview.Any())
+        {
+            <div class="row g-4">
+                @foreach (var item in Model.GalleryPreview)
+                {
+                    <div class="col-md-6 col-lg-3">
+                        <div class="ga-gallery-item shadow-sm">
+                            <img src="@item.ImageUrl" alt="@item.Title" />
+                            <div class="ga-gallery-overlay">
+                                <span class="badge bg-warning text-dark align-self-start mb-1">@item.Category</span>
+                                <h6 class="mb-0 text-white">@item.Title</h6>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="ga-card p-4 text-center">
+                        <i class="fa-solid fa-school fs-1 text-success mb-3"></i>
+                        <h6>Rural Classroom Modernization</h6>
+                        <p class="small text-muted mb-0">Equipping 45 community schools with textbooks, solar lamps, and learning kits.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ga-card p-4 text-center">
+                        <i class="fa-solid fa-stethoscope fs-1 text-success mb-3"></i>
+                        <h6>Mobile Health &amp; Eye Clinics</h6>
+                        <p class="small text-muted mb-0">Delivering free diagnostic care and medicines to remote underserved districts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ga-card p-4 text-center">
+                        <i class="fa-solid fa-wheelchair-move fs-1 text-success mb-3"></i>
+                        <h6>Assistive Mobility Distribution</h6>
+                        <p class="small text-muted mb-0">Providing custom wheelchairs and vocational training for independent livelihoods.</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- 9. CALL TO ACTION -->
+<section class="py-5" style="background: linear-gradient(135deg, #093621 0%, #0f5132 100%); color: #fff;">
+    <div class="container text-center py-3">
+        <h2 class="display-6 mb-3">Ready to Make a Measurable Difference Today?</h2>
+        <p class="lead text-white-50 mx-auto mb-4" style="max-width: 650px;">
+            Create a free Give-AID donor and volunteer account in seconds, track your charitable impact, and join upcoming welfare programmes near you.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a asp-controller="Donate" asp-action="Index" class="btn btn-ga-donate btn-lg px-4">
+                <i class="fa-solid fa-heart me-2"></i> Donate Now
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg px-4 fw-semibold">
+                <i class="fa-solid fa-user-plus me-2"></i> Join as Volunteer / Donor
+            </a>
+        </div>
+    </div>
+</section>

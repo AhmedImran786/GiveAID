@@ -1,0 +1,75 @@
+﻿@model AboutUsViewModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <span class="badge bg-warning text-dark mb-2">Who We Are</span>
+        <h1 class="display-5 mb-2">About Give-AID</h1>
+        <p class="lead text-white-50 mb-0">Connecting compassionate citizens, corporate supporters, and verified NGOs for sustainable community welfare.</p>
+    </div>
+</section>
+
+<!-- Impact Numbers Banner -->
+<section class="py-4 bg-light border-bottom">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="fs-3 fw-bold text-success">@Model.TotalNGOs+</div>
+                <div class="small text-muted">Verified NGOs</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fs-3 fw-bold text-success">@Model.TotalCauses</div>
+                <div class="small text-muted">Welfare Categories</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fs-3 fw-bold text-success">@Model.TotalProgrammes+</div>
+                <div class="small text-muted">Community Programmes</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fs-3 fw-bold text-warning">$@Model.TotalFundsRaised.ToString("N0")</div>
+                <div class="small text-muted">Total Funds Mobilized</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dynamic Admin-Managed About Us Sections -->
+<section class="ga-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 95px;">
+                    <div class="card-body p-3">
+                        <h6 class="text-uppercase small fw-bold text-muted px-2 mb-2">Quick Navigation</h6>
+                        <nav class="nav flex-column gap-1">
+                            @foreach (var sec in Model.Sections)
+                            {
+                                <a class="nav-link text-dark rounded-3 py-2 px-3 small fw-medium" href="#section-@sec.SectionKey">
+                                    <i class="fa-solid fa-angle-right text-success me-2"></i>@sec.Title
+                                </a>
+                            }
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="d-grid gap-4">
+                    @foreach (var sec in Model.Sections)
+                    {
+                        <div id="section-@sec.SectionKey" class="ga-card p-4 p-md-5" style="scroll-margin-top: 100px;">
+                            <span class="ga-eyebrow">@sec.Title</span>
+                            @if (!string.IsNullOrEmpty(sec.Subtitle))
+                            {
+                                <h3 class="mb-3">@sec.Subtitle</h3>
+                            }
+                            <p class="text-muted mb-0" style="white-space: pre-line;">@sec.Content</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,74 @@
+﻿@model List<Partner>
+@{
+    ViewData["Title"] = "Our Partners";
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <span class="badge bg-warning text-dark mb-2">Alliances for Good</span>
+        <h1 class="display-5 mb-2">Our Corporate &amp; Institutional Partners</h1>
+        <p class="lead text-white-50 mb-0">Organizations strengthening NGO capacity through matching grants, logistics, healthcare supplies, and technology.</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-handshake fa-3x text-muted mb-3"></i>
+                <h4>Partner directory is being updated</h4>
+                <p class="text-muted">Check back soon to view our corporate and institutional sponsors.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var partner in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="ga-card p-4 d-flex flex-column">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="rounded-3 bg-light border d-flex align-items-center justify-content-center" style="width: 68px; height: 68px; flex-shrink: 0;">
+                                    @if (!string.IsNullOrEmpty(partner.LogoUrl))
+                                    {
+                                        <img src="@partner.LogoUrl" alt="@partner.Name" class="img-fluid p-2" />
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-building fs-3 text-success"></i>
+                                    }
+                                </div>
+                                <div>
+                                    <span class="badge bg-success-subtle text-success mb-1">@partner.PartnershipType</span>
+                                    <h5 class="mb-0">@partner.Name</h5>
+                                </div>
+                            </div>
+
+                            <p class="text-muted small flex-grow-1 mb-3">
+                                @(partner.Description ?? "Supporting community upliftment and NGO welfare initiatives across Give-AID.")
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(partner.WebsiteUrl))
+                            {
+                                <a href="@partner.WebsiteUrl" target="_blank" rel="noopener noreferrer" class="btn btn-ga-outline btn-sm align-self-start">
+                                    Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="mt-5 p-4 p-md-5 rounded-4 bg-light border d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h4 class="mb-1">Interested in Becoming a Give-AID Partner?</h4>
+                <p class="text-muted mb-0">Collaborate with us on CSR initiatives, employee giving, or logistics sponsorship.</p>
+            </div>
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-ga-primary">
+                Contact Partnership Team
+            </a>
+        </div>
+    </div>
+</section>

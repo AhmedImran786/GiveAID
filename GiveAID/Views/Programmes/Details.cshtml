@@ -1,0 +1,124 @@
+﻿@model Programme
+@{
+    ViewData["Title"] = Model.Title;
+    bool hasAlreadyRegistered = ViewBag.HasAlreadyRegistered == true;
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <a asp-action="Index" class="text-warning text-decoration-none small fw-semibold d-inline-block mb-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to All Programmes
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge @(Model.Status == "Upcoming" ? "bg-warning text-dark" : "bg-secondary")">@Model.Status</span>
+            @if (Model.NGO != null)
+            {
+                <span class="badge bg-light text-dark">Organized by @Model.NGO.Name</span>
+            }
+        </div>
+        <h1 class="display-6 mb-2">@Model.Title</h1>
+        <p class="text-white-50 mb-0"><i class="fa-solid fa-location-dot text-warning me-2"></i>@Model.Location</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="rounded-4 overflow-hidden shadow-sm mb-4" style="max-height: 380px;">
+                        <img src="@Model.ImageUrl" alt="@Model.Title" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                }
+
+                <div class="ga-card p-4 p-md-5">
+                    <h4 class="mb-3">Programme Overview</h4>
+                    <p class="lead text-dark fs-6 fw-medium mb-3">@Model.ShortDescription</p>
+                    <p class="text-muted mb-0" style="white-space: pre-line;">@Model.Description</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="ga-card p-4 mb-4">
+                    <h5 class="mb-3">Event Schedule &amp; Details</h5>
+                    <ul class="list-unstyled d-grid gap-3 small mb-4">
+                        <li>
+                            <strong class="d-block text-muted">Start Date &amp; Time</strong>
+                            <span><i class="fa-regular fa-calendar text-success me-1"></i>@Model.StartDate.ToString("dddd, MMM dd, yyyy 'at' hh:mm tt")</span>
+                        </li>
+                        @if (Model.EndDate.HasValue)
+                        {
+                            <li>
+                                <strong class="d-block text-muted">End Date &amp; Time</strong>
+                                <span>@Model.EndDate.Value.ToString("MMM dd, yyyy 'at' hh:mm tt")</span>
+                            </li>
+                        }
+                        <li>
+                            <strong class="d-block text-muted">Venue / Location</strong>
+                            <span>@Model.Location</span>
+                        </li>
+                        <li>
+                            <strong class="d-block text-muted">Organizing NGO</strong>
+                            @if (Model.NGO != null)
+                            {
+                                <a asp-controller="NGOs" asp-action="Details" asp-route-id="@Model.NGO.Id" class="fw-semibold text-success">
+                                    @Model.NGO.Name
+                                </a>
+                            }
+                        </li>
+                        <li>
+                            <strong class="d-block text-muted">Registered Volunteers</strong>
+                            <span>
+                                @Model.ProgrammeInterests.Count
+                                @if (Model.MaxParticipants.HasValue)
+                                {
+                                    <span> / @Model.MaxParticipants.Value spots filled</span>
+                                }
+                            </span>
+                        </li>
+                    </ul>
+
+                    <hr />
+
+                    @if (Model.Status == "Completed" || Model.Status == "Cancelled")
+                    {
+                        <div class="alert alert-secondary mb-0 small">
+                            <i class="fa-solid fa-circle-info me-1"></i> This programme is <strong>@Model.Status.ToLower()</strong> and no longer accepting volunteer registrations.
+                        </div>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <div class="text-center">
+                            <p class="small text-muted mb-3">Sign in to your Give-AID account to express interest in volunteering for this programme.</p>
+                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path" class="btn btn-ga-primary w-100">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> Login to Participate
+                            </a>
+                        </div>
+                    }
+                    else if (hasAlreadyRegistered)
+                    {
+                        <div class="alert alert-success mb-0 small">
+                            <i class="fa-solid fa-circle-check me-1"></i> <strong>You're Registered!</strong> You have already expressed interest in this programme. View it anytime in your dashboard.
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-action="ExpressInterest" method="post" class="ga-loading-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="programmeId" value="@Model.Id" />
+                            <div class="mb-3">
+                                <label for="note" class="form-label small fw-semibold">Optional Note / Availability</label>
+                                <textarea name="note" id="note" rows="2" class="form-control form-control-sm"
+                                          placeholder="Mention relevant skills or preferred shift..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-ga-donate w-100" data-loading-text="Submitting...">
+                                <i class="fa-solid fa-hand-sparkles me-1"></i> Express Interest to Participate
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

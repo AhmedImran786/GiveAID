@@ -1,0 +1,70 @@
+﻿@model List<GalleryItem>
+@{
+    ViewData["Title"] = "Impact Gallery";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    var selectedCategory = ViewBag.SelectedCategory as string;
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <span class="badge bg-warning text-dark mb-2">Field Stories</span>
+        <h1 class="display-5 mb-2">Community &amp; Welfare Gallery</h1>
+        <p class="lead text-white-50 mb-0">Highlights from medical camps, school kit drives, disability workshops, and volunteer events.</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <!-- Category Filter Pills -->
+        @if (categories.Any())
+        {
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <a asp-action="Gallery" class="btn btn-sm @(string.IsNullOrEmpty(selectedCategory) ? "btn-ga-primary" : "btn-outline-secondary")">
+                    All Photos
+                </a>
+                @foreach (var cat in categories)
+                {
+                    <a asp-action="Gallery" asp-route-category="@cat"
+                       class="btn btn-sm @(selectedCategory == cat ? "btn-ga-primary" : "btn-outline-secondary")">
+                        @cat
+                    </a>
+                }
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 bg-light rounded-4 border">
+                <i class="fa-regular fa-images fa-3x text-muted mb-3"></i>
+                <h4>No gallery photos uploaded yet</h4>
+                <p class="text-muted mb-0">Administrators can upload field photos anytime from the Admin Dashboard.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="ga-card">
+                            <div class="ga-gallery-item rounded-0">
+                                <img src="@item.ImageUrl" alt="@item.Title" />
+                            </div>
+                            <div class="p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge bg-success-subtle text-success">@item.Category</span>
+                                    <small class="text-muted">@item.UploadedAt.ToString("MMM dd, yyyy")</small>
+                                </div>
+                                <h6 class="mb-1">@item.Title</h6>
+                                @if (!string.IsNullOrEmpty(item.Description))
+                                {
+                                    <p class="small text-muted mb-0">@item.Description</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,228 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Give-AID Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 265px;
+            background: #0b192c;
+            color: #cbd5e1;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .admin-sidebar .nav-link {
+                color: #94a3b8;
+                font-size: 0.9rem;
+                font-weight: 500;
+                padding: 0.65rem 1.1rem;
+                border-radius: 10px;
+                margin: 0.15rem 0.75rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                transition: all 0.2s ease;
+            }
+
+                .admin-sidebar .nav-link:hover {
+                    background: rgba(255, 255, 255, 0.08);
+                    color: #ffffff;
+                }
+
+                .admin-sidebar .nav-link.active {
+                    background: linear-gradient(135deg, #0f5132, #198754);
+                    color: #ffffff;
+                    font-weight: 600;
+                }
+
+        .admin-sidebar-heading {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            padding: 1rem 1.5rem 0.35rem;
+            font-weight: 700;
+        }
+
+        .admin-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 1.5rem;
+        }
+
+        @@media (max-width: 991.98px) {
+            .admin-sidebar {
+                display: none;
+            }
+
+                .admin-sidebar.show-mobile {
+                    display: flex;
+                    position: fixed;
+                    inset: 0 auto 0 0;
+                    z-index: 1050;
+                    overflow-y: auto;
+                }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="p-3 border-bottom border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="d-flex align-items-center gap-2 text-decoration-none">
+                    <span class="ga-brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                    <div>
+                        <span class="fs-5 fw-bold text-white d-block lh-1">Give-<span class="text-warning">AID</span></span>
+                        <small class="text-secondary" style="font-size: 0.72rem;">Admin Control Panel</small>
+                    </div>
+                </a>
+                <button type="button" class="btn btn-sm text-white d-lg-none" onclick="document.getElementById('adminSidebar').classList.remove('show-mobile')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex-grow-1 py-2 overflow-auto">
+                <div class="admin-sidebar-heading">Overview</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link @(currentController == "Dashboard" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                        <i class="fa-solid fa-gauge-high fa-fw"></i> Dashboard
+                    </a>
+                </nav>
+
+                <div class="admin-sidebar-heading">Fundraising &amp; Welfare</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link @(currentController == "Donations" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Donations" asp-action="Index">
+                        <i class="fa-solid fa-hand-holding-dollar fa-fw"></i> Donations
+                    </a>
+                    <a class="nav-link @(currentController == "Causes" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Causes" asp-action="Index">
+                        <i class="fa-solid fa-heart-circle-check fa-fw"></i> Donation Causes
+                    </a>
+                    <a class="nav-link @(currentController == "NGOs" ? "active" : "")"
+                       asp-area="Admin" asp-controller="NGOs" asp-action="Index">
+                        <i class="fa-solid fa-building-ngo fa-fw"></i> NGOs
+                    </a>
+                    <a class="nav-link @(currentController == "Programmes" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Programmes" asp-action="Index">
+                        <i class="fa-solid fa-calendar-check fa-fw"></i> Programmes
+                    </a>
+                    <a class="nav-link @(currentController == "Partners" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Partners" asp-action="Index">
+                        <i class="fa-solid fa-handshake fa-fw"></i> Partners
+                    </a>
+                </nav>
+
+                <div class="admin-sidebar-heading">Content &amp; Community</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link @(currentController == "Members" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Members" asp-action="Index">
+                        <i class="fa-solid fa-users fa-fw"></i> Members
+                    </a>
+                    <a class="nav-link @(currentController == "Queries" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Queries" asp-action="Index">
+                        <i class="fa-solid fa-comments fa-fw"></i> Queries &amp; Contact
+                    </a>
+                    <a class="nav-link @(currentController == "Gallery" ? "active" : "")"
+                       asp-area="Admin" asp-controller="Gallery" asp-action="Index">
+                        <i class="fa-regular fa-images fa-fw"></i> Gallery
+                    </a>
+                    <a class="nav-link @(currentController == "AboutSections" ? "active" : "")"
+                       asp-area="Admin" asp-controller="AboutSections" asp-action="Index">
+                        <i class="fa-solid fa-file-lines fa-fw"></i> About Us CMS
+                    </a>
+                    <a class="nav-link @(currentController == "HelpCentre" ? "active" : "")"
+                       asp-area="Admin" asp-controller="HelpCentre" asp-action="Index">
+                        <i class="fa-solid fa-circle-question fa-fw"></i> Help Centre
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-3 border-top border-secondary border-opacity-25">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-sm w-100 mb-2">
+                    <i class="fa-solid fa-globe me-1"></i> View Public Site
+                </a>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-sm w-100">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="admin-content">
+            <header class="admin-topbar d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" onclick="document.getElementById('adminSidebar').classList.add('show-mobile')">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h5 class="mb-0">@ViewData["Title"]</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3 small">
+                    <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Administrator
+                    </span>
+                    <span class="text-muted d-none sm-inline">@User.Identity?.Name</span>
+                </div>
+            </header>
+
+            <main class="p-4 flex-grow-1">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 ga-auto-dismiss" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 ga-auto-dismiss" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,103 @@
+﻿@model ContactFormViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="ga-page-header">
+    <div class="container">
+        <span class="badge bg-warning text-dark mb-2">Get in Touch</span>
+        <h1 class="display-5 mb-2">Contact Give-AID</h1>
+        <p class="lead text-white-50 mb-0">Have a question about donations, partner NGOs, or volunteering? Send us a message anytime.</p>
+    </div>
+</section>
+
+<section class="ga-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <span class="ga-eyebrow">Reach Us Directly</span>
+                <h3 class="mb-3">We're Here to Help</h3>
+                <p class="text-muted mb-4">
+                    Whether you are a donor seeking receipt details, an NGO applying to join our network, or a volunteer with questions, our team responds within 24 hours.
+                </p>
+
+                <div class="d-grid gap-3">
+                    <div class="ga-card p-3 d-flex align-items-center gap-3">
+                        <div class="ga-cause-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h6 class="mb-0">Head Office</h6>
+                            <small class="text-muted">Suite 402, Civic Welfare Plaza, Shahrah-e-Faisal, Karachi</small>
+                        </div>
+                    </div>
+                    <div class="ga-card p-3 d-flex align-items-center gap-3">
+                        <div class="ga-cause-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h6 class="mb-0">Email Support</h6>
+                            <small class="text-muted">support@giveaid.org</small>
+                        </div>
+                    </div>
+                    <div class="ga-card p-3 d-flex align-items-center gap-3">
+                        <div class="ga-cause-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h6 class="mb-0">Helpline</h6>
+                            <small class="text-muted">+92 (21) 3555-0199 (Mon–Sat, 9 AM – 6 PM)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="ga-card p-4 p-md-5">
+                    <h4 class="mb-1">Send Us a Query</h4>
+                    <p class="text-muted small mb-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span>Logged in as <strong>@User.Identity.Name</strong> — you can also track replies inside <strong>My Dashboard &gt; My Queries</strong>.</span>
+                        }
+                        else
+                        {
+                            <span>Tip: <a asp-controller="Account" asp-action="Login">Log in</a> before submitting if you want to track admin replies in your dashboard.</span>
+                        }
+                    </p>
+
+                    <form asp-action="Contact" method="post" class="ga-loading-form">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="SenderName" class="form-label fw-semibold"></label>
+                                <input asp-for="SenderName" class="form-control" placeholder="Enter your full name" />
+                                <span asp-validation-for="SenderName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="SenderEmail" class="form-label fw-semibold"></label>
+                                <input asp-for="SenderEmail" class="form-control" placeholder="you@example.com" />
+                                <span asp-validation-for="SenderEmail" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Subject" class="form-label fw-semibold"></label>
+                                <input asp-for="Subject" class="form-control" placeholder="How can we assist you?" />
+                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Message" class="form-label fw-semibold"></label>
+                                <textarea asp-for="Message" rows="5" class="form-control" placeholder="Write your message in detail..."></textarea>
+                                <span asp-validation-for="Message" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-ga-primary px-4" data-loading-text="Sending Query...">
+                                    <i class="fa-solid fa-paper-plane me-2"></i> Submit Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
