@@ -1,0 +1,75 @@
+﻿@model List<Programme>
+@{
+    ViewData["Title"] = "Manage Programmes";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "All";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div class="d-flex flex-wrap gap-2">
+        @foreach (var st in new[] { "All", "Upcoming", "Ongoing", "Completed", "Cancelled" })
+        {
+            <a asp-action="Index" asp-route-status="@st"
+               class="btn btn-sm @(selectedStatus == st ? "btn-ga-primary" : "btn-outline-secondary")">@st</a>
+        }
+    </div>
+    <a asp-action="Create" class="btn btn-ga-primary">
+        <i class="fa-solid fa-plus me-1"></i> Create Programme
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Programme</th>
+                        <th>Organizing NGO</th>
+                        <th>Date &amp; Venue</th>
+                        <th>Volunteers</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-semibold">@p.Title</div>
+                                <small class="text-muted">@p.ShortDescription</small>
+                            </td>
+                            <td class="small">@(p.NGO?.Name ?? "-")</td>
+                            <td class="small">
+                                <div>@p.StartDate.ToString("MMM dd, yyyy")</div>
+                                <div class="text-muted">@p.Location</div>
+                            </td>
+                            <td>
+                                <a asp-action="Participants" asp-route-id="@p.Id" class="btn btn-sm btn-outline-success">
+                                    <i class="fa-solid fa-users me-1"></i> @p.ProgrammeInterests.Count
+                                    @if (p.MaxParticipants.HasValue)
+                                    {
+                                        <span>/ @p.MaxParticipants</span>
+                                    }
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge @(p.Status == "Upcoming" ? "bg-warning text-dark" : p.Status == "Ongoing" ? "bg-success" : "bg-secondary")">
+                                    @p.Status
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
+                                <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete programme @p.Title?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

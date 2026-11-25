@@ -1,0 +1,50 @@
+﻿@model HelpCentreItem
+@{
+    ViewData["Title"] = "Edit Help Centre FAQ";
+}
+
+<div class="card border-0 shadow-sm rounded-4" style="max-width: 760px;">
+    <div class="card-body p-4 p-md-5">
+        <h4 class="mb-4">Edit FAQ</h4>
+        <form asp-action="Edit" method="post" class="ga-loading-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-8">
+                    <label asp-for="Category" class="form-label fw-semibold"></label>
+                    <input asp-for="Category" class="form-control" />
+                    <span asp-validation-for="Category" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DisplayOrder" class="form-label fw-semibold">Display Order</label>
+                    <input asp-for="DisplayOrder" type="number" class="form-control" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label fw-semibold"></label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label fw-semibold"></label>
+                <textarea asp-for="Answer" rows="4" class="form-control"></textarea>
+                <span asp-validation-for="Answer" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="IsPublished" class="form-check-input" />
+                <label asp-for="IsPublished" class="form-check-label fw-semibold">Publish on Help Centre</label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-ga-primary" data-loading-text="Updating...">Update FAQ</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

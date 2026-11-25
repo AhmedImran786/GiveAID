@@ -1,0 +1,72 @@
+﻿@model Programme
+@{
+    ViewData["Title"] = "Programme Volunteers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a asp-action="Index" class="small text-success text-decoration-none">&larr; Back to Programmes</a>
+        <h4 class="mb-0 mt-1">@Model.Title — Registered Volunteers (@Model.ProgrammeInterests.Count)</h4>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        @if (!Model.ProgrammeInterests.Any())
+        {
+            <div class="p-5 text-center text-muted">
+                No users have registered interest for this programme yet.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Volunteer</th>
+                            <th>Contact</th>
+                            <th>Note / Availability</th>
+                            <th>Registered On</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pi in Model.ProgrammeInterests)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold">@(pi.User?.FullName ?? "User")</td>
+                                <td class="small">
+                                    <div>@pi.User?.Email</div>
+                                    <div class="text-muted">@pi.User?.PhoneNumber</div>
+                                </td>
+                                <td class="small text-muted">@(pi.Note ?? "-")</td>
+                                <td class="small">@pi.RegisteredAt.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <span class="badge @(pi.Status == "Approved" || pi.Status == "Attended" ? "bg-success" : "bg-warning text-dark")">
+                                        @pi.Status
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form asp-action="UpdateParticipantStatus" method="post" class="d-inline-flex gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="interestId" value="@pi.Id" />
+                                        <input type="hidden" name="programmeId" value="@Model.Id" />
+                                        <select name="status" class="form-select form-select-sm" style="width: 130px;">
+                                            <option value="Registered" selected="@(pi.Status == "Registered")">Registered</option>
+                                            <option value="Approved" selected="@(pi.Status == "Approved")">Approved</option>
+                                            <option value="Attended" selected="@(pi.Status == "Attended")">Attended</option>
+                                            <option value="Cancelled" selected="@(pi.Status == "Cancelled")">Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model Programme
+@{
+    ViewData["Title"] = "Create Programme";
+}
+
+<div class="card border-0 shadow-sm rounded-4" style="max-width: 860px;">
+    <div class="card-body p-4 p-md-5">
+        <h4 class="mb-4">Create Welfare Programme</h4>
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="ga-loading-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label asp-for="Title" class="form-label fw-semibold"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NGOId" class="form-label fw-semibold">Organizing NGO</label>
+                    <select asp-for="NGOId" asp-items="ViewBag.NGOList" class="form-select">
+                        <option value="">-- Select NGO --</option>
+                    </select>
+                    <span asp-validation-for="NGOId" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="ShortDescription" class="form-label fw-semibold"></label>
+                    <input asp-for="ShortDescription" class="form-control" />
+                    <span asp-validation-for="ShortDescription" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label fw-semibold"></label>
+                    <input asp-for="Location" class="form-control" />
+                    <span asp-validation-for="Location" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="MaxParticipants" class="form-label fw-semibold">Max Volunteers</label>
+                    <input asp-for="MaxParticipants" type="number" class="form-control" placeholder="Optional" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Status" class="form-label fw-semibold"></label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="StartDate" class="form-label fw-semibold"></label>
+                    <input asp-for="StartDate" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="StartDate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="EndDate" class="form-label fw-semibold">End Date (Optional)</label>
+                    <input asp-for="EndDate" type="datetime-local" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Programme Banner Image (Optional)</label>
+                    <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-ga-primary" data-loading-text="Creating...">Create Programme</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

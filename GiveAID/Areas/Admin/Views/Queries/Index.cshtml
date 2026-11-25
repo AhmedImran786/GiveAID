@@ -1,0 +1,61 @@
+﻿@model List<Query>
+@{
+    ViewData["Title"] = "Queries & Contact Inbox";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "All";
+}
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    @foreach (var st in new[] { "All", "Open", "In Progress", "Answered", "Closed" })
+    {
+        <a asp-action="Index" asp-route-status="@st"
+           class="btn btn-sm @(selectedStatus == st ? "btn-ga-primary" : "btn-outline-secondary")">@st</a>
+    }
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="p-5 text-center text-muted">No queries found in this category.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle small mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Sender</th>
+                            <th>Subject</th>
+                            <th>Replies</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var q in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-semibold">@q.SenderName</div>
+                                    <div class="text-muted">@q.SenderEmail</div>
+                                </td>
+                                <td class="fw-medium">@q.Subject</td>
+                                <td><span class="badge bg-light text-dark border">@q.Replies.Count</span></td>
+                                <td>
+                                    <span class="badge @(q.Status == "Open" ? "bg-warning text-dark" : q.Status == "Answered" ? "bg-success" : "bg-secondary")">
+                                        @q.Status
+                                    </span>
+                                </td>
+                                <td>@q.CreatedAt.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="Details" asp-route-id="@q.Id" class="btn btn-sm btn-ga-primary">Open Thread</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

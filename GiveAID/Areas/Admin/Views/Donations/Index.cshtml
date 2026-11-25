@@ -1,0 +1,94 @@
+﻿@model List<Donation>
+@{
+    ViewData["Title"] = "Donations Ledger";
+    var searchTerm = ViewBag.SearchTerm as string;
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "All";
+    var selectedCauseId = ViewBag.SelectedCauseId as int?;
+    var causes = ViewBag.Causes as List<Cause> ?? new List<Cause>();
+    decimal filteredSum = ViewBag.FilteredCompletedSum != null ? (decimal)ViewBag.FilteredCompletedSum : 0m;
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+    <form method="get" class="row g-2 align-items-center">
+        <div class="col-md-4">
+            <input type="text" name="search" value="@searchTerm" class="form-control" placeholder="Search Ref #, Donor Name, Email..." />
+        </div>
+        <div class="col-md-3">
+            <select name="causeId" class="form-select">
+                <option value="">All Causes</option>
+                @foreach (var c in causes)
+                {
+                    <option value="@c.Id" selected="@(selectedCauseId == c.Id)">@c.Title</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="status" class="form-select">
+                <option value="All" selected="@(selectedStatus == "All")">All Statuses</option>
+                <option value="Completed" selected="@(selectedStatus == "Completed")">Completed</option>
+                <option value="Pending" selected="@(selectedStatus == "Pending")">Pending</option>
+                <option value="Failed" selected="@(selectedStatus == "Failed")">Failed</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-ga-primary flex-grow-1">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="alert alert-success border-0 shadow-sm d-flex justify-content-between align-items-center mb-4">
+    <span>Showing <strong>@Model.Count</strong> transaction(s)</span>
+    <span>Completed Total (Filtered): <strong>$@filteredSum.ToString("N2")</strong></span>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle small mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Transaction Ref</th>
+                        <th>Donor</th>
+                        <th>Cause / NGO</th>
+                        <th>Method</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th class="text-end pe-4">Receipt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold">@d.TransactionReference</td>
+                            <td>
+                                <div>@d.DonorName</div>
+                                <div class="text-muted">@d.DonorEmail</div>
+                            </td>
+                            <td>
+                                <div class="fw-medium">@d.Cause?.Title</div>
+                                @if (d.NGO != null)
+                                {
+                                    <div class="text-muted">NGO: @d.NGO.Name</div>
+                                }
+                            </td>
+                            <td>@d.PaymentMethod</td>
+                            <td class="fw-bold text-success">$@d.Amount.ToString("N2")</td>
+                            <td>
+                                <span class="badge @(d.PaymentStatus == "Completed" ? "bg-success-subtle text-success" : d.PaymentStatus == "Pending" ? "bg-warning-subtle text-warning" : "bg-danger-subtle text-danger")">
+                                    @d.PaymentStatus
+                                </span>
+                            </td>
+                            <td>@d.DonationDate.ToString("MMM dd, yyyy HH:mm")</td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
