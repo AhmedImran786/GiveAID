@@ -1,85 +1,107 @@
 ﻿@model AdminDashboardViewModel
 @{
     ViewData["Title"] = "Dashboard Overview";
+    var totalAmountRaw = Model.TotalDonationAmount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
 }
 
-<!-- KPI Metric Cards -->
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Total Donation Amount</div>
-                    <div class="fs-3 fw-bold text-success mt-1">$@Model.TotalDonationAmount.ToString("N2")</div>
-                    <div class="small text-muted">@Model.TotalDonations completed transaction(s)</div>
+<!-- Hero strip -->
+<section class="ga-welcome mb-4">
+    <span class="ga-orb" style="width: 240px; height: 240px; top: -110px; right: -70px;" aria-hidden="true"></span>
+    <div class="row align-items-center g-4 position-relative">
+        <div class="col-lg-8">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background: var(--ga-sun); color: var(--ga-ink);">
+                <i class="fa-solid fa-circle-dot me-1"></i> Live overview
+            </span>
+            <h2 class="mb-2">Here is what's happening across Give-AID</h2>
+            <p class="mb-0">Donations, members, NGOs and enquiries update in real time from your database.</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a asp-area="Admin" asp-controller="Queries" asp-action="Index" class="btn btn-ga-glass">
+                    <i class="fa-solid fa-envelope-open-text me-1"></i> Open inbox
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KPI grid -->
+<div class="row g-3 g-xl-4 mb-4">
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 0ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-primary);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Total Donation Amount</div>
+                    <div class="ga-kpi-value" data-count="@totalAmountRaw" data-prefix="$" data-decimals="2">$@Model.TotalDonationAmount.ToString("N2")</div>
+                    <div class="ga-kpi-meta">@Model.TotalDonations completed transaction(s)</div>
                 </div>
                 <div class="ga-cause-icon"><i class="fa-solid fa-sack-dollar"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Registered Users</div>
-                    <div class="fs-3 fw-bold mt-1">@Model.TotalUsers</div>
-                    <a asp-area="Admin" asp-controller="Members" asp-action="Index" class="small text-success text-decoration-none">Manage members &rarr;</a>
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 80ms">
+        <div class="ga-kpi" style="--kpi: #6366F1;">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Registered Users</div>
+                    <div class="ga-kpi-value" data-count="@Model.TotalUsers">@Model.TotalUsers</div>
+                    <a asp-area="Admin" asp-controller="Members" asp-action="Index" class="ga-kpi-link">Manage members <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="ga-cause-icon"><i class="fa-solid fa-users"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Partner NGOs</div>
-                    <div class="fs-3 fw-bold mt-1">@Model.TotalNGOs</div>
-                    <a asp-area="Admin" asp-controller="NGOs" asp-action="Index" class="small text-success text-decoration-none">Manage NGOs &rarr;</a>
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 160ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-coral);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Partner NGOs</div>
+                    <div class="ga-kpi-value" data-count="@Model.TotalNGOs">@Model.TotalNGOs</div>
+                    <a asp-area="Admin" asp-controller="NGOs" asp-action="Index" class="ga-kpi-link">Manage NGOs <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="ga-cause-icon"><i class="fa-solid fa-building-ngo"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Total Programmes</div>
-                    <div class="fs-3 fw-bold mt-1">@Model.TotalProgrammes</div>
-                    <div class="small text-muted">@Model.UpcomingProgrammesCount upcoming event(s)</div>
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 240ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-primary-600);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Total Programmes</div>
+                    <div class="ga-kpi-value" data-count="@Model.TotalProgrammes">@Model.TotalProgrammes</div>
+                    <div class="ga-kpi-meta">@Model.UpcomingProgrammesCount upcoming event(s)</div>
                 </div>
                 <div class="ga-cause-icon"><i class="fa-solid fa-calendar-days"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="text-muted small fw-semibold">Open Queries</div>
-                    <div class="fs-3 fw-bold text-warning mt-1">@Model.OpenQueriesCount</div>
-                    <a asp-area="Admin" asp-controller="Queries" asp-action="Index" class="small text-success text-decoration-none">View inbox &rarr;</a>
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 320ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-sun);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Open Queries</div>
+                    <div class="ga-kpi-value" data-count="@Model.OpenQueriesCount" style="color: #B45309;">@Model.OpenQueriesCount</div>
+                    <a asp-area="Admin" asp-controller="Queries" asp-action="Index" class="ga-kpi-link">View inbox <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="ga-cause-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 p-3 h-100 bg-dark text-white">
-            <div class="d-flex flex-column justify-content-between h-100">
+    <div class="col-sm-6 col-xl-4 reveal" style="--d: 400ms">
+        <div class="ga-quick">
+            <div class="d-flex flex-column h-100 justify-content-between gap-3">
                 <div>
-                    <div class="small text-warning fw-semibold">Quick Actions</div>
-                    <h6 class="mt-1 mb-3 text-white">Add New Content</h6>
+                    <div class="small fw-semibold" style="color: var(--ga-sun);">Quick actions</div>
+                    <h6 class="mt-1 mb-0">Add new content</h6>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a asp-area="Admin" asp-controller="NGOs" asp-action="Create" class="btn btn-sm btn-success">+ NGO</a>
-                    <a asp-area="Admin" asp-controller="Programmes" asp-action="Create" class="btn btn-sm btn-warning text-dark fw-semibold">+ Programme</a>
+                    <a asp-area="Admin" asp-controller="NGOs" asp-action="Create" class="btn btn-sm btn-light fw-semibold">+ NGO</a>
+                    <a asp-area="Admin" asp-controller="Programmes" asp-action="Create" class="btn btn-sm btn-warning fw-semibold">+ Programme</a>
                     <a asp-area="Admin" asp-controller="Causes" asp-action="Create" class="btn btn-sm btn-outline-light">+ Cause</a>
                 </div>
             </div>
@@ -87,18 +109,18 @@
     </div>
 </div>
 
-<!-- Recent Donations & Recent Queries -->
-<div class="row g-4">
-    <div class="col-lg-7">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Recent Donations</h6>
+<!-- Recent donations + registrations -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7 reveal">
+        <div class="ga-panel">
+            <div class="ga-panel-head">
+                <h6 class="ga-panel-title"><i class="fa-solid fa-hand-holding-dollar me-2" style="color: var(--ga-primary);"></i>Recent Donations</h6>
                 <a asp-area="Admin" asp-controller="Donations" asp-action="Index" class="btn btn-sm btn-outline-success">View All</a>
             </div>
-            <div class="card-body px-4">
+            <div class="ga-panel-body">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle small mb-0">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
                                 <th>Ref</th>
                                 <th>Donor</th>
@@ -114,11 +136,9 @@
                                     <td class="fw-semibold">@d.TransactionReference</td>
                                     <td>@d.DonorName</td>
                                     <td>@d.Cause?.Title</td>
-                                    <td class="fw-bold text-success">$@d.Amount.ToString("N2")</td>
+                                    <td class="fw-bold" style="color: var(--ga-primary);">$@d.Amount.ToString("N2")</td>
                                     <td>
-                                        <span class="badge @(d.PaymentStatus == "Completed" ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger")">
-                                            @d.PaymentStatus
-                                        </span>
+                                        <span class="ga-status @(d.PaymentStatus == "Completed" ? "ga-status-ok" : "ga-status-bad")">@d.PaymentStatus</span>
                                     </td>
                                 </tr>
                             }
@@ -129,45 +149,52 @@
         </div>
     </div>
 
-    <div class="col-lg-5">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Recent Registrations</h6>
+    <div class="col-lg-5 reveal" style="--d: 120ms">
+        <div class="ga-panel">
+            <div class="ga-panel-head">
+                <h6 class="ga-panel-title"><i class="fa-solid fa-user-plus me-2" style="color: var(--ga-coral);"></i>Recent Registrations</h6>
                 <a asp-area="Admin" asp-controller="Members" asp-action="Index" class="btn btn-sm btn-outline-success">All Users</a>
             </div>
-            <div class="card-body px-4">
-                <ul class="list-group list-group-flush small">
-                    @foreach (var u in Model.RecentUsers)
-                    {
-                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="fw-semibold">@u.FullName</div>
-                                <div class="text-muted">@u.Email</div>
+            <div class="ga-panel-body">
+                @foreach (var u in Model.RecentUsers)
+                {
+                    <div class="ga-list-item">
+                        <div class="d-flex align-items-center gap-3 min-w-0">
+                            <span class="app-avatar">@(string.IsNullOrEmpty(u.FullName) ? "?" : u.FullName.Substring(0, 1).ToUpperInvariant())</span>
+                            <div class="min-w-0">
+                                <div class="fw-semibold text-truncate">@u.FullName</div>
+                                <div class="small text-muted text-truncate">@u.Email</div>
                             </div>
-                            <span class="text-muted">@u.CreatedAt.ToString("MMM dd")</span>
-                        </li>
-                    }
-                </ul>
+                        </div>
+                        <span class="small text-muted text-nowrap">@u.CreatedAt.ToString("MMM dd")</span>
+                    </div>
+                }
             </div>
         </div>
     </div>
+</div>
 
-    <div class="col-12">
-        <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0">Recent Queries &amp; Contact Enquiries</h6>
+<!-- Recent queries -->
+<div class="row g-4">
+    <div class="col-12 reveal">
+        <div class="ga-panel">
+            <div class="ga-panel-head">
+                <h6 class="ga-panel-title"><i class="fa-solid fa-comments me-2" style="color: var(--ga-primary);"></i>Recent Queries &amp; Contact Enquiries</h6>
                 <a asp-area="Admin" asp-controller="Queries" asp-action="Index" class="btn btn-sm btn-outline-success">Open Inbox</a>
             </div>
-            <div class="card-body px-4">
+            <div class="ga-panel-body">
                 @if (!Model.RecentQueries.Any())
                 {
-                    <p class="text-muted small mb-0">No user queries submitted yet.</p>
+                    <div class="ga-empty">
+                        <div class="ga-empty-icon"><i class="fa-regular fa-envelope"></i></div>
+                        <p class="mb-0">No user queries submitted yet.</p>
+                    </div>
                 }
                 else
                 {
                     <div class="table-responsive">
                         <table class="table table-hover align-middle small mb-0">
-                            <thead class="table-light">
+                            <thead>
                                 <tr>
                                     <th>Sender</th>
                                     <th>Subject</th>
@@ -186,13 +213,11 @@
                                         </td>
                                         <td>@q.Subject</td>
                                         <td>
-                                            <span class="badge @(q.Status == "Open" ? "bg-warning text-dark" : q.Status == "Answered" ? "bg-success" : "bg-secondary")">
-                                                @q.Status
-                                            </span>
+                                            <span class="ga-status @(q.Status == "Open" ? "ga-status-warn" : q.Status == "Answered" ? "ga-status-ok" : "ga-status-muted")">@q.Status</span>
                                         </td>
                                         <td>@q.CreatedAt.ToString("MMM dd, yyyy")</td>
                                         <td class="text-end">
-                                            <a asp-area="Admin" asp-controller="Queries" asp-action="Details" asp-route-id="@q.Id" class="btn btn-sm btn-outline-primary">
+                                            <a asp-area="Admin" asp-controller="Queries" asp-action="Details" asp-route-id="@q.Id" class="btn btn-sm btn-outline-success">
                                                 View / Reply
                                             </a>
                                         </td>

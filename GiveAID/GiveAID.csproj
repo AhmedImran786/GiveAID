@@ -8,8 +8,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-    <Folder Include="Areas\User\Controllers\" />
-    <Folder Include="Areas\User\Views\" />
     <Folder Include="Helpers\" />
     <Folder Include="wwwroot\images\" />
     <Folder Include="wwwroot\uploads\gallery\" />

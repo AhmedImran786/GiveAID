@@ -1,5 +1,167 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model UserDashboardViewModel
 @{
+    ViewData["Title"] = "My Dashboard";
+    var totalDonatedRaw = Model.TotalDonated.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
 }
+
+<!-- Welcome banner -->
+<section class="ga-welcome mb-4">
+    <span class="ga-orb" style="width: 220px; height: 220px; top: -90px; right: -60px;" aria-hidden="true"></span>
+    <span class="ga-orb" style="width: 120px; height: 120px; bottom: -40px; left: 40%; animation-delay: -4s;" aria-hidden="true"></span>
+
+    <div class="row align-items-center g-4 position-relative">
+        <div class="col-lg-8">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background: var(--ga-sun); color: var(--ga-ink);">
+                <i class="fa-regular fa-calendar me-1"></i> Member since @Model.MemberSince.ToString("MMM yyyy")
+            </span>
+            <h2 class="mb-2">Welcome back, @Model.FullName</h2>
+            <p class="mb-0">Track your contributions, volunteer programmes, and support requests in one place.</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a asp-area="" asp-controller="Donations" asp-action="Index" class="btn btn-ga-donate ga-magnetic">
+                    <i class="fa-solid fa-heart me-1"></i> Donate Now
+                </a>
+                <a asp-area="" asp-controller="Programmes" asp-action="Index" class="btn btn-ga-glass">
+                    Explore Programmes
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KPI cards -->
+<div class="row g-3 g-xl-4 mb-4">
+    <div class="col-sm-6 col-xl-3 reveal" style="--d: 0ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-primary);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Total Contributed</div>
+                    <div class="ga-kpi-value" data-count="@totalDonatedRaw" data-prefix="$" data-decimals="2">$@Model.TotalDonated.ToString("N2")</div>
+                    <div class="ga-kpi-meta">@Model.CompletedDonationsCount completed donation(s)</div>
+                </div>
+                <div class="ga-cause-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 reveal" style="--d: 80ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-coral);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">My Programmes</div>
+                    <div class="ga-kpi-value" data-count="@Model.RegisteredProgrammesCount">@Model.RegisteredProgrammesCount</div>
+                    <a asp-area="User" asp-controller="Programmes" asp-action="Index" class="ga-kpi-link">View schedule <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="ga-cause-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 reveal" style="--d: 160ms">
+        <div class="ga-kpi" style="--kpi: var(--ga-sun);">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Friends Invited</div>
+                    <div class="ga-kpi-value" data-count="@Model.InvitationsSentCount">@Model.InvitationsSentCount</div>
+                    <a asp-area="User" asp-controller="Invitations" asp-action="Index" class="ga-kpi-link">Invite more <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="ga-cause-icon"><i class="fa-solid fa-user-plus"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 reveal" style="--d: 240ms">
+        <div class="ga-kpi" style="--kpi: #6366F1;">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div class="min-w-0">
+                    <div class="ga-kpi-label">Active Queries</div>
+                    <div class="ga-kpi-value" data-count="@Model.OpenQueriesCount">@Model.OpenQueriesCount</div>
+                    <a asp-area="User" asp-controller="Queries" asp-action="Index" class="ga-kpi-link">Support inbox <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="ga-cause-icon"><i class="fa-solid fa-comments"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent donations + volunteer programmes -->
+<div class="row g-4">
+    <div class="col-lg-7 reveal">
+        <div class="ga-panel">
+            <div class="ga-panel-head">
+                <h6 class="ga-panel-title"><i class="fa-solid fa-receipt me-2" style="color: var(--ga-primary);"></i>Recent Donations</h6>
+                <a asp-area="User" asp-controller="Donations" asp-action="Index" class="btn btn-sm btn-outline-success">Full History</a>
+            </div>
+            <div class="ga-panel-body">
+                @if (!Model.RecentDonations.Any())
+                {
+                    <div class="ga-empty">
+                        <div class="ga-empty-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <p class="mb-3">You haven't made a donation yet.</p>
+                        <a asp-area="" asp-controller="Donations" asp-action="Index" class="btn btn-ga-primary btn-sm">Support a Cause</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Cause</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var d in Model.RecentDonations)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@d.TransactionReference</td>
+                                        <td>@d.Cause?.Title</td>
+                                        <td class="fw-bold" style="color: var(--ga-primary);">$@d.Amount.ToString("N2")</td>
+                                        <td>@d.DonationDate.ToString("MMM dd, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 reveal" style="--d: 120ms">
+        <div class="ga-panel">
+            <div class="ga-panel-head">
+                <h6 class="ga-panel-title"><i class="fa-solid fa-people-carry-box me-2" style="color: var(--ga-coral);"></i>My Volunteer Programmes</h6>
+                <a asp-area="User" asp-controller="Programmes" asp-action="Index" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <div class="ga-panel-body">
+                @if (!Model.UpcomingProgrammes.Any())
+                {
+                    <div class="ga-empty">
+                        <div class="ga-empty-icon"><i class="fa-solid fa-calendar-plus"></i></div>
+                        <p class="mb-3">You haven't joined any community programmes yet.</p>
+                        <a asp-area="" asp-controller="Programmes" asp-action="Index" class="btn btn-outline-success btn-sm">Browse Programmes</a>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var pi in Model.UpcomingProgrammes)
+                    {
+                        var isConfirmed = pi.Status == "Approved" || pi.Status == "Attended";
+                        <div class="ga-list-item">
+                            <div class="min-w-0">
+                                <div class="fw-semibold text-truncate">@pi.Programme?.Title</div>
+                                <div class="small text-muted">@pi.Programme?.StartDate.ToString("MMM dd, yyyy") &bull; @pi.Programme?.Location</div>
+                            </div>
+                            <span class="ga-status @(isConfirmed ? "ga-status-ok" : "ga-status-warn")">@pi.Status</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

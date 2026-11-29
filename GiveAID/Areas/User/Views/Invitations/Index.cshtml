@@ -1,0 +1,92 @@
+﻿@model Invitation
+@{
+    ViewData["Title"] = "Invite Friends";
+    var sentList = ViewBag.SentInvitations as List<Invitation> ?? new List<Invitation>();
+}
+
+<div class="row g-4">
+    <!-- Send Invitation Form -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="mb-2">Spread the Impact</h5>
+            <p class="text-muted small mb-4">Invite friends and family to join Give-AID and support verified NGOs and welfare programmes.</p>
+
+            <form asp-action="Send" method="post" class="ga-loading-form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FriendName" class="form-label fw-semibold"></label>
+                    <input asp-for="FriendName" class="form-control" placeholder="e.g., Sara Khan" />
+                    <span asp-validation-for="FriendName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FriendEmail" class="form-label fw-semibold"></label>
+                    <input asp-for="FriendEmail" class="form-control" placeholder="friend@example.com" />
+                    <span asp-validation-for="FriendEmail" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Message" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Message" rows="4" class="form-control"></textarea>
+                    <span asp-validation-for="Message" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-ga-primary w-100" data-loading-text="Sending Invitation...">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Send Invitation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sent Invitations History -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Sent Invitations (@sentList.Count)</h5>
+            </div>
+            <div class="card-body px-4">
+                @if (!sentList.Any())
+                {
+                    <div class="text-center py-5 text-muted small">
+                        You haven't invited any friends yet. Use the form on the left to send your first referral!
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Friend</th>
+                                    <th>Status</th>
+                                    <th>Sent Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var inv in sentList)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">@inv.FriendName</div>
+                                            <div class="text-muted">@inv.FriendEmail</div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success-subtle text-success">@inv.DeliveryStatus</span>
+                                        </td>
+                                        <td>@inv.SentAt.ToString("MMM dd, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

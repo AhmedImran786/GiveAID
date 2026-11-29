@@ -1,0 +1,82 @@
+﻿@model UserProfileViewModel
+@{
+    ViewData["Title"] = "Profile & Security";
+}
+
+<div class="row g-4">
+    <!-- Personal Information -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="mb-3">Personal Details</h5>
+            <form asp-action="UpdateProfile" method="post" class="ga-loading-form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label fw-semibold">Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email Address</label>
+                    <input asp-for="Email" class="form-control bg-light" readonly />
+                    <small class="text-muted">Registered email cannot be changed directly.</small>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="PhoneNumber" class="form-label fw-semibold">Phone Number</label>
+                        <input asp-for="PhoneNumber" class="form-control" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="City" class="form-label fw-semibold">City</label>
+                        <input asp-for="City" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Address" class="form-label fw-semibold">Street Address</label>
+                    <input asp-for="Address" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-ga-primary" data-loading-text="Saving...">Save Profile Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="mb-3">Change Password</h5>
+            <form asp-action="ChangePassword" method="post" class="ga-loading-form">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Current Password</label>
+                    <input type="password" name="CurrentPassword" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">New Password</label>
+                    <input type="password" name="NewPassword" class="form-control" required minlength="8" />
+                    <small class="text-muted">Min 8 characters with uppercase, lowercase, number, and symbol.</small>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Confirm New Password</label>
+                    <input type="password" name="ConfirmNewPassword" class="form-control" required minlength="8" />
+                </div>
+
+                <button type="submit" class="btn btn-outline-success w-100" data-loading-text="Updating...">
+                    <i class="fa-solid fa-key me-1"></i> Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

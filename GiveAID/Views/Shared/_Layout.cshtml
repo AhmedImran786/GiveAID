@@ -9,139 +9,140 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B6E6A" />
     <title>@ViewData["Title"] - Give-AID | Compassion in Action</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
 
-    <!-- Bootstrap 5 CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Custom Give-AID Design System -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <!-- Top Utility Bar -->
-    <div class="bg-dark text-white-50 py-1 small d-none d-lg-block">
-        <div class="container d-flex justify-content-between align-items-center">
+    <div class="ga-scroll-progress" aria-hidden="true"></div>
+
+    <!-- Top utility bar -->
+    <div class="ga-topbar d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center py-2">
             <div>
-                <i class="fa-solid fa-shield-heart text-warning me-1"></i>
-                100% Transparent NGO Fundraising &amp; Volunteer Network
+                <i class="fa-solid fa-shield-heart me-2"></i>100% Transparent NGO Fundraising &amp; Volunteer Network
             </div>
             <div class="d-flex gap-4">
-                <span><i class="fa-solid fa-envelope me-1 text-warning"></i> support@giveaid.org</span>
-                <span><i class="fa-solid fa-phone me-1 text-warning"></i> +92 (21) 3555-0199</span>
+                <a href="mailto:support@giveaid.org"><i class="fa-solid fa-envelope me-2"></i>support@giveaid.org</a>
+                <a href="tel:+922135550199"><i class="fa-solid fa-phone me-2"></i>+92 (21) 3555-0199</a>
             </div>
         </div>
     </div>
 
-    <!-- Main Sticky Navigation -->
-    <header class="sticky-top">
+    <!-- Floating navigation -->
+    <header class="ga-header sticky-top">
         <nav class="navbar navbar-expand-xl ga-navbar">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2 text-dark" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="ga-brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
-                    <span class="fs-4">Give-<span style="color: var(--ga-primary);">AID</span></span>
-                </a>
+                <div class="ga-nav-pill d-flex align-items-center w-100">
+                    <a class="ga-brand me-xl-3" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="ga-brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                        <span>Give<span class="ga-brand-accent">AID</span></span>
+                    </a>
 
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="About">About Us</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "NGOs" ? "active" : "")"
-                               asp-area="" asp-controller="NGOs" asp-action="Index">NGOs</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Programmes" ? "active" : "")"
-                               asp-area="" asp-controller="Programmes" asp-action="Index">Programmes</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Partners" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="Partners">Our Partners</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Gallery" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="Gallery">Gallery</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "HelpCentre" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="HelpCentre">Help Centre</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : "")"
-                               asp-area="" asp-controller="Home" asp-action="Contact">Contact Us</a>
-                        </li>
-                    </ul>
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+                        <ul class="navbar-nav mx-auto gap-1 py-2 py-xl-0">
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "NGOs" ? "active" : "")"
+                                   asp-area="" asp-controller="NGOs" asp-action="Index">NGOs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Programmes" ? "active" : "")"
+                                   asp-area="" asp-controller="Programmes" asp-action="Index">Programmes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Partners" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Partners">Our Partners</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Gallery" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Gallery">Gallery</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "HelpCentre" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="HelpCentre">Help Centre</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Contact">Contact Us</a>
+                            </li>
+                        </ul>
 
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        @if (SignInManager.IsSignedIn(User))
-                        {
-                            if (User.IsInRole("Admin"))
+                        <div class="d-flex flex-wrap align-items-center gap-2 pb-2 pb-xl-0">
+                            @if (SignInManager.IsSignedIn(User))
                             {
-                                <a class="btn btn-ga-outline btn-sm" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
-                                    <i class="fa-solid fa-gauge-high me-1"></i> Admin Panel
-                                </a>
+                                if (User.IsInRole("Admin"))
+                                {
+                                    <a class="btn btn-ga-outline btn-sm" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                        <i class="fa-solid fa-gauge-high me-1"></i> Admin Panel
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-ga-outline btn-sm" asp-area="User" asp-controller="Dashboard" asp-action="Index">
+                                        <i class="fa-solid fa-user-circle me-1"></i> My Dashboard
+                                    </a>
+                                }
+
+                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm rounded-3">
+                                        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                                    </button>
+                                </form>
                             }
                             else
                             {
-                                <a class="btn btn-ga-outline btn-sm" asp-area="User" asp-controller="Dashboard" asp-action="Index">
-                                    <i class="fa-solid fa-user-circle me-1"></i> My Dashboard
-                                </a>
+                                <a class="btn btn-link text-decoration-none text-dark fw-semibold px-2"
+                                   asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                                <a class="btn btn-ga-outline btn-sm" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
                             }
 
-                            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-outline-secondary btn-sm rounded-3">
-                                    <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
-                                </button>
-                            </form>
-                        }
-                        else
-                        {
-                            <a class="btn btn-link text-decoration-none text-dark fw-semibold px-2"
-                               asp-area="" asp-controller="Account" asp-action="Login">Login</a>
-                            <a class="btn btn-ga-outline btn-sm"
-                               asp-area="" asp-controller="Account" asp-action="Register">Register</a>
-                        }
-
-                        <a class="btn btn-ga-donate btn-sm" asp-area="" asp-controller="Donate" asp-action="Index">
-                            <i class="fa-solid fa-heart me-1"></i> Donate Now
-                        </a>
+                            <a class="btn btn-ga-donate btn-sm ga-magnetic" asp-area="" asp-controller="Donations" asp-action="Index">
+                                <i class="fa-solid fa-heart me-1"></i> Donate Now
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- Global Toast / Alert Notifications -->
+    <!-- Toast-style alerts from TempData -->
     @if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null)
     {
-        <div class="container mt-3">
+        <div class="container mt-4">
             @if (TempData["SuccessMessage"] != null)
             {
-                <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 ga-auto-dismiss" role="alert">
+                <div class="alert alert-success alert-dismissible fade show ga-auto-dismiss" role="alert">
                     <i class="fa-solid fa-circle-check me-2"></i>@TempData["SuccessMessage"]
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             }
             @if (TempData["ErrorMessage"] != null)
             {
-                <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 ga-auto-dismiss" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show ga-auto-dismiss" role="alert">
                     <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["ErrorMessage"]
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
@@ -149,32 +150,31 @@
         </div>
     }
 
-    <!-- Main Content -->
     <main role="main">
         @RenderBody()
     </main>
 
-    <!-- Professional Multi-Column Footer -->
+    <!-- Footer -->
     <footer class="ga-footer">
-        <div class="container">
-            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
-                <div class="col-lg-4">
-                    <div class="d-flex align-items-center gap-2 mb-3">
+        <div class="container position-relative">
+            <div class="row g-4 pb-4" style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                <div class="col-lg-4 reveal">
+                    <a class="ga-brand text-white mb-3" asp-area="" asp-controller="Home" asp-action="Index">
                         <span class="ga-brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
-                        <span class="fs-4 fw-bold text-white">Give-<span class="text-warning">AID</span></span>
-                    </div>
-                    <p class="small text-secondary mb-3">
+                        <span class="text-white">Give<span class="ga-brand-accent">AID</span></span>
+                    </a>
+                    <p class="small mb-4" style="max-width: 360px;">
                         Connecting generous donors, active volunteers, and verified grassroots NGOs to create measurable impact in education, healthcare, and community welfare.
                     </p>
-                    <div class="d-flex gap-3">
-                        <a href="#" aria-label="Facebook" class="fs-5"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#" aria-label="Twitter" class="fs-5"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="#" aria-label="Instagram" class="fs-5"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn" class="fs-5"><i class="fa-brands fa-linkedin"></i></a>
+                    <div class="ga-social d-flex gap-2">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
 
-                <div class="col-6 col-lg-2">
+                <div class="col-6 col-lg-2 reveal" style="--d: 100ms">
                     <h5>Explore</h5>
                     <ul class="list-unstyled d-grid gap-2 small">
                         <li><a asp-area="" asp-controller="Home" asp-action="About">About Us</a></li>
@@ -185,37 +185,41 @@
                     </ul>
                 </div>
 
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-3 reveal" style="--d: 180ms">
                     <h5>Key Causes</h5>
                     <ul class="list-unstyled d-grid gap-2 small">
-                        <li><a asp-area="" asp-controller="Donate" asp-action="Index">Children Welfare</a></li>
-                        <li><a asp-area="" asp-controller="Donate" asp-action="Index">Education Scholarships</a></li>
-                        <li><a asp-area="" asp-controller="Donate" asp-action="Index">Healthcare &amp; Clinics</a></li>
-                        <li><a asp-area="" asp-controller="Donate" asp-action="Index">Disabled Persons Support</a></li>
-                        <li><a asp-area="" asp-controller="Donate" asp-action="Index">Women &amp; Elderly Care</a></li>
+                        <li><a asp-area="" asp-controller="Donations" asp-action="Index">Children Welfare</a></li>
+                        <li><a asp-area="" asp-controller="Donations" asp-action="Index">Education Scholarships</a></li>
+                        <li><a asp-area="" asp-controller="Donations" asp-action="Index">Healthcare &amp; Clinics</a></li>
+                        <li><a asp-area="" asp-controller="Donations" asp-action="Index">Disabled Persons Support</a></li>
+                        <li><a asp-area="" asp-controller="Donations" asp-action="Index">Women &amp; Elderly Care</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-3">
+                <div class="col-lg-3 reveal" style="--d: 260ms">
                     <h5>Support &amp; Contact</h5>
-                    <ul class="list-unstyled d-grid gap-2 small mb-3">
+                    <ul class="list-unstyled d-grid gap-2 small mb-4">
                         <li><a asp-area="" asp-controller="Home" asp-action="HelpCentre">Help Centre &amp; FAQs</a></li>
                         <li><a asp-area="" asp-controller="Home" asp-action="Contact">Submit a Query</a></li>
                         <li><i class="fa-solid fa-location-dot text-warning me-2"></i>Suite 402, Civic Welfare Plaza, Karachi</li>
                         <li><i class="fa-solid fa-envelope text-warning me-2"></i>support@giveaid.org</li>
                     </ul>
-                    <a class="btn btn-ga-donate btn-sm w-100" asp-area="" asp-controller="Donate" asp-action="Index">
+                    <a class="btn btn-ga-donate btn-sm w-100 ga-magnetic" asp-area="" asp-controller="Donations" asp-action="Index">
                         <i class="fa-solid fa-heart me-1"></i> Make a Donation
                     </a>
                 </div>
             </div>
 
-            <div class="pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+            <div class="ga-footer-bottom pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
                 <div>&copy; @DateTime.Now.Year Give-AID Foundation. All rights reserved.</div>
                 <div>Built with ASP.NET Core MVC &amp; SQL Server</div>
             </div>
         </div>
     </footer>
+
+    <button type="button" class="ga-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

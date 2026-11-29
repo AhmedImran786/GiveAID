@@ -1,0 +1,46 @@
+﻿@model Donation
+@{
+    ViewData["Title"] = "Donation Receipt";
+}
+
+<div class="card border-0 shadow-sm rounded-4" style="max-width: 720px;">
+    <div class="card-body p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+            <div>
+                <h4 class="text-success fw-bold mb-1">Give-AID Official Receipt</h4>
+                <small class="text-muted">Ref: <strong>@Model.TransactionReference</strong></small>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                <i class="fa-solid fa-print me-1"></i> Print
+            </button>
+        </div>
+
+        <dl class="row small mb-4">
+            <dt class="col-sm-4 text-muted">Donor Name</dt>
+            <dd class="col-sm-8 fw-semibold">@Model.DonorName</dd>
+
+            <dt class="col-sm-4 text-muted">Donor Email</dt>
+            <dd class="col-sm-8">@Model.DonorEmail</dd>
+
+            <dt class="col-sm-4 text-muted">Donation Date</dt>
+            <dd class="col-sm-8">@Model.DonationDate.ToString("f") UTC</dd>
+
+            <dt class="col-sm-4 text-muted">Cause Supported</dt>
+            <dd class="col-sm-8">@Model.Cause?.Title</dd>
+
+            <dt class="col-sm-4 text-muted">Partner NGO</dt>
+            <dd class="col-sm-8">@(Model.NGO?.Name ?? "General Cause Pool")</dd>
+
+            <dt class="col-sm-4 text-muted">Payment Method</dt>
+            <dd class="col-sm-8">@Model.PaymentMethod</dd>
+
+            <dt class="col-sm-4 text-muted">Payment Status</dt>
+            <dd class="col-sm-8"><span class="badge bg-success">@Model.PaymentStatus</span></dd>
+
+            <dt class="col-sm-4 text-muted">Total Amount</dt>
+            <dd class="col-sm-8 fs-5 fw-bold text-success">$@Model.Amount.ToString("N2")</dd>
+        </dl>
+
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">&larr; Back to My Donations</a>
+    </div>
+</div>

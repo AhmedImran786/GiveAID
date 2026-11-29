@@ -1,5 +1,135 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var memberName = User.Identity?.Name ?? "Member";
+    var memberInitial = memberName.Length > 0 ? memberName.Substring(0, 1).ToUpperInvariant() : "M";
 }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B6E6A" />
+    <title>@ViewData["Title"] - Give-AID Member Portal</title>
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="theme-member">
+    <div class="ga-scroll-progress" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <!-- Member sidebar -->
+        <aside class="app-sidebar" id="memberSidebar">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="app-brand">
+                <span class="ga-brand-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                <div>
+                    <span class="app-brand-name">Give<span style="color: var(--ga-coral);">AID</span></span>
+                    <span class="app-brand-sub">Member Portal</span>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <div class="app-nav-label">Your space</div>
+                <a class="app-nav-link @(currentController == "Dashboard" ? "active" : "")"
+                   asp-area="User" asp-controller="Dashboard" asp-action="Index">
+                    <i class="fa-solid fa-house-user"></i> My Dashboard
+                </a>
+                <a class="app-nav-link @(currentController == "Donations" ? "active" : "")"
+                   asp-area="User" asp-controller="Donations" asp-action="Index">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> My Donations
+                </a>
+                <a class="app-nav-link @(currentController == "Programmes" ? "active" : "")"
+                   asp-area="User" asp-controller="Programmes" asp-action="Index">
+                    <i class="fa-solid fa-calendar-check"></i> My Programmes
+                </a>
+                <a class="app-nav-link @(currentController == "Invitations" ? "active" : "")"
+                   asp-area="User" asp-controller="Invitations" asp-action="Index">
+                    <i class="fa-solid fa-user-plus"></i> Invite Friends
+                </a>
+                <a class="app-nav-link @(currentController == "Queries" ? "active" : "")"
+                   asp-area="User" asp-controller="Queries" asp-action="Index">
+                    <i class="fa-solid fa-headset"></i> My Queries
+                </a>
+
+                <div class="app-nav-label">Account</div>
+                <a class="app-nav-link @(currentController == "Profile" ? "active" : "")"
+                   asp-area="User" asp-controller="Profile" asp-action="Index">
+                    <i class="fa-solid fa-user-gear"></i> Profile &amp; Security
+                </a>
+            </nav>
+
+            <div class="app-sidebar-foot">
+                <a asp-area="" asp-controller="Donations" asp-action="Index" class="btn btn-ga-donate btn-sm w-100 ga-magnetic">
+                    <i class="fa-solid fa-heart me-1"></i> Make a Donation
+                </a>
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm w-100">
+                    <i class="fa-solid fa-globe me-1"></i> Public Website
+                </a>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="app-backdrop" data-sidebar-close></div>
+
+        <!-- Main workspace -->
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                    <button type="button" class="app-icon-btn d-lg-none" data-sidebar-open aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="app-crumb">Member Portal</div>
+                        <h1 class="app-title text-truncate">@ViewData["Title"]</h1>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="app-user-chip">
+                        <span class="app-avatar">@memberInitial</span>
+                        <span class="d-none d-md-inline">@memberName</span>
+                    </span>
+                </div>
+            </header>
+
+            <main class="app-content">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show ga-auto-dismiss" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i>@TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show ga-auto-dismiss" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <button type="button" class="ga-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
